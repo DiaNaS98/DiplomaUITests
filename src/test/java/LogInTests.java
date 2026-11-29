@@ -67,6 +67,7 @@ public class LogInTests extends BaseAPITest {
         logInPage.enterEmail(EMAIL);
         logInPage.enterPassword(PASSWORD);
         logInPage.clickLoginButton();
+        logInPage.waitRedirectFromLOgInPage();
 
         assertEquals(MAIN_PAGE_URL, logInPage.getCurrentURL());
     }
@@ -85,6 +86,7 @@ public class LogInTests extends BaseAPITest {
         logInPage.enterEmail(EMAIL);
         logInPage.enterPassword(PASSWORD);
         logInPage.clickLoginButton();
+        logInPage.waitRedirectFromLOgInPage();
 
         assertEquals(MAIN_PAGE_URL, logInPage.getCurrentURL());
     }
