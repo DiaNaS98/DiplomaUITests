@@ -14,9 +14,6 @@ public class MainPage {
     private final By bunsSection = By.xpath("//div[contains(@class, 'tab') and .//span[text()='Булки']]");
     private final By sousesSection = By.xpath("//div[contains(@class, 'tab') and .//span[text()='Соусы']]");
     private final By fillingsSection = By.xpath("//div[contains(@class, 'tab') and .//span[text()='Начинки']]");
-    private final By bunsHeader = By.xpath("//h2[text()='Булки']");
-    private final By sousesHeader = By.xpath("//h2[text()='Соусы']");
-    private final By fillingsHeader = By.xpath("//h2[text()='Начинки']");
     private final By ingredientsSection = By.xpath("//section[contains(@class, 'BurgerIngredients')]");
 
 
@@ -52,34 +49,25 @@ public class MainPage {
         wait.until(ExpectedConditions.visibilityOfElementLocated(fillingsSection));
         driver.findElement(fillingsSection).click();}
 
-    @Step("Check if Buns section is displayed")
-    public boolean isBunsSectionDisplayed() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(bunsHeader)).isDisplayed();
+    @Step("Check if selected tab is active")
+    public boolean isTheCorrectTabActive(By tab) {
+        String attributeOfClass = wait.until(ExpectedConditions.visibilityOfElementLocated(tab)).getAttribute("class");
+        return attributeOfClass.contains("tab_tab_type_current");
     }
 
-    @Step("Check if Souses section is displayed")
-    public boolean isSousesSectionDisplayed() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(sousesHeader)).isDisplayed();
+    @Step("Check if Buns section is selected")
+    public boolean isBunsSectionSelected() {
+        return isTheCorrectTabActive(bunsSection);
     }
 
-    @Step("Check if Fillings section is displayed")
-    public boolean isFillingsSectionDisplayed() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(fillingsHeader)).isDisplayed();
+    @Step("Check if Souses section is selected")
+    public boolean isSousesSectionSelected() {
+        return isTheCorrectTabActive(sousesSection);
     }
 
-    @Step("Get text from Buns section header")
-    public String getBunsSectionHeaderText() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(bunsHeader)).getText();
-    }
-
-    @Step("Get text from Souses section header")
-    public String getSousesSectionHeaderText() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(sousesHeader)).getText();
-    }
-
-    @Step("Get text from Fillings section header")
-    public String getFillingsSectionHeaderText() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(fillingsHeader)).getText();
+    @Step("Check if Fillings section selected")
+    public boolean isFillingsSectionSelected() {
+        return isTheCorrectTabActive(fillingsSection);
     }
 
 }

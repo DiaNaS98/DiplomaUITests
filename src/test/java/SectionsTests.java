@@ -5,17 +5,12 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.openqa.selenium.WebDriver;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public class SectionsTests {
-    public static final String BUNS_SECTION_NAME = "Булки";
-    public static final String SOUSES_SECTION_NAME = "Соусы";
-    public static final String FILLINGS_SECTION_NAME = "Начинки";
 
     @Rule
     public DriverFactory factory = new DriverFactory();
-
 
     @Test
     @Description("Check if section Соусы is displayed")
@@ -25,8 +20,7 @@ public class SectionsTests {
         mainPage.openSite();
         mainPage.selectSousesSection();
 
-        assertEquals(SOUSES_SECTION_NAME, mainPage.getSousesSectionHeaderText());
-        assertTrue(mainPage.isSousesSectionDisplayed());
+        assertTrue(mainPage.isSousesSectionSelected());
     }
 
     @Test
@@ -37,8 +31,7 @@ public class SectionsTests {
         mainPage.openSite();
         mainPage.selectFillingsSection();
 
-        assertEquals(FILLINGS_SECTION_NAME, mainPage.getFillingsSectionHeaderText());
-        assertTrue(mainPage.isFillingsSectionDisplayed());
+        assertTrue(mainPage.isFillingsSectionSelected());
     }
 
     @Test
@@ -50,8 +43,7 @@ public class SectionsTests {
         mainPage.selectFillingsSection();
         mainPage.selectBunsSection();
 
-        assertEquals(BUNS_SECTION_NAME, mainPage.getBunsSectionHeaderText());
-        assertTrue(mainPage.isBunsSectionDisplayed());
+        assertTrue(mainPage.isBunsSectionSelected());
     }
 
 }
