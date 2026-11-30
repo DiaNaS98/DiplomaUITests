@@ -1,5 +1,5 @@
-import PageObject.DriverFactory;
-import PageObject.RegistrationPage;
+import ru.practicum.ui.pageobject.DriverFactory;
+import ru.practicum.ui.pageobject.RegistrationPage;
 import io.qameta.allure.Description;
 import org.junit.Rule;
 import org.junit.Test;

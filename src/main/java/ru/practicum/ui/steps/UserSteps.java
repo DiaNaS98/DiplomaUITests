@@ -1,12 +1,12 @@
-package steps;
+package ru.practicum.ui.steps;
 
 import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import model.UserModel;
+import ru.practicum.ui.model.UserModel;
 
-import static data.UserData.*;
 import static io.restassured.RestAssured.given;
+import static ru.practicum.ui.data.UserData.*;
 
 public class UserSteps {
     @Step("Create user")

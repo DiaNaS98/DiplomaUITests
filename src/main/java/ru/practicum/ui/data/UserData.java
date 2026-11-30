@@ -1,4 +1,4 @@
-package data;
+package ru.practicum.ui.data;
 
 import com.github.javafaker.Faker;
 

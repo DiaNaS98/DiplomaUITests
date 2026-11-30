@@ -1,4 +1,4 @@
-package PageObject;
+package ru.practicum.ui.pageobject;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

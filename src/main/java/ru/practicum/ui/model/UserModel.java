@@ -1,4 +1,4 @@
-package model;
+package ru.practicum.ui.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

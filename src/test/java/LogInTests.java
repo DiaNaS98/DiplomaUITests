@@ -1,17 +1,17 @@
-import PageObject.*;
 import io.qameta.allure.Description;
 import io.restassured.response.Response;
-import model.UserModel;
+import ru.practicum.ui.model.UserModel;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.openqa.selenium.WebDriver;
-import steps.UserSteps;
+import ru.practicum.ui.pageobject.*;
+import ru.practicum.ui.steps.UserSteps;
 
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.junit.Assert.assertEquals;
-import static steps.UserSteps.createUser;
+import static ru.practicum.ui.steps.UserSteps.createUser;
 
 public class LogInTests extends BaseAPITest {
     private UserModel user;
