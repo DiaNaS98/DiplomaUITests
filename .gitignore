@@ -1,10 +1,11 @@
-target/
+target/*
+!target/allure-results/
+!target/allure-results/**
 .idea/
 *.iml
 out/
 logs/
 *.log
-allure-results/
 allure-report/
 .DS_Store
 .allure/
